@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useCore } from './CoreContext';
-import { Search, Plus, Filter, MoreVertical, Trash2 } from 'lucide-react';
+import { Search, Plus, Filter, Trash2 } from 'lucide-react';
 import { Modal } from '../../components/Modal';
 import './CoreDashboard.css';
 

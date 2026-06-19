@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useMaintenance } from './MaintenanceContext';
-import { Wrench, Settings, Plus, FileText, MoreVertical } from 'lucide-react';
+import { Wrench, Settings, Plus, FileText } from 'lucide-react';
 import { Modal } from '../../components/Modal';
 import './MaintenanceDashboard.css';
 
@@ -9,12 +9,20 @@ export const MaintenanceDashboard: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Form State
-  const [osData, setOsData] = useState({
+  const [osData, setOsData] = useState<{
+    numeroOrden: string;
+    vehiculoId: string;
+    tipoMantenimiento: 'Preventivo' | 'Correctivo';
+    fechaEntrada: string;
+    estado: 'Pendiente' | 'En Proceso' | 'Terminado';
+    mecanicoAsignado: string;
+    costoEstimadoUsd: number;
+  }>({
     numeroOrden: `OS-${Math.floor(Math.random() * 9000) + 1000}`,
     vehiculoId: '',
-    tipoMantenimiento: 'Preventivo' as const,
+    tipoMantenimiento: 'Preventivo',
     fechaEntrada: new Date().toISOString().split('T')[0],
-    estado: 'Pendiente' as const,
+    estado: 'Pendiente',
     mecanicoAsignado: '',
     costoEstimadoUsd: 0
   });
