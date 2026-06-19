@@ -1,43 +1,90 @@
 # Sistema de Gestión de Flotas Vehiculares (EPS) - Frontend
 
-Este proyecto contiene la arquitectura base y estructura de carpetas para el Frontend del Sistema de Gestión de Flotas Vehiculares, desarrollado en **React, Vite y TypeScript**, siguiendo un enfoque orientado a funcionalidades (*Feature-Driven Architecture*).
+Este repositorio contiene el código fuente del **Frontend interactivo** para el Sistema de Gestión de Flotas Vehiculares. El proyecto ha sido desarrollado como una plataforma robusta, diseñada bajo un esquema estético "Dark Mode Premium", orientada a digitalizar y automatizar los procesos logísticos y administrativos de una flota operativa.
 
-## Decisiones Arquitectónicas
+## 🚀 Tecnologías y Herramientas
 
-1. **Stack Tecnológico:**
-   - **React 18 + Vite:** Elegido por su altísimo rendimiento en desarrollo y tiempos de compilación mínimos.
-   - **TypeScript:** Para proveer un tipado fuerte, predecir errores en tiempo de compilación y documentar intrínsecamente las estructuras de datos (interfaces y tipos) que vendrán desde el backend (Node.js puro + PostgreSQL).
-   - **React Router DOM:** Manejo de rutas principales y sub-rutas anidadas por cada módulo.
-   - **CSS Vanilla (Premium Dark Mode):** Optamos por CSS puro usando variables nativas (Custom Properties) para lograr un diseño "Glassmorphism" y modo oscuro exclusivo, evitando dependencias pesadas y garantizando fluidez con micro-animaciones.
+*   **Framework Core:** [React 18](https://reactjs.org/)
+*   **Lenguaje:** [TypeScript](https://www.typescriptlang.org/) (Strict Mode / VerbatimModuleSyntax)
+*   **Build Tool:** [Vite](https://vitejs.dev/)
+*   **Enrutamiento:** [React Router v6](https://reactrouter.com/)
+*   **Iconografía:** [Lucide React](https://lucide.dev/)
+*   **Estilos:** CSS3 Vanilla Puro (Manejo de variables globales, Flexbox/Grid y Glassmorphism)
 
-2. **Estructura de Directorios:**
-   La estructura está completamente alineada con el modelo conceptual de 4 módulos (Subesquemas) explicados previamente.
-   - `src/layouts/`: Contiene el `MainLayout`, que incluye la barra lateral izquierda (`Sidebar.tsx`) y la barra superior (`Topbar`), proveyendo una navegación persistente.
-   - `src/features/`: Aquí ocurre la magia modular. Cada submódulo tiene su propia carpeta, lo cual previene que el proyecto se vuelva un monolito inmanejable.
-     - `core/`: Administración de Entidades Maestras (Vehículos, Empleados, Proveedores).
-     - `movement/`: Operativo y Tráfico (Despacho diario, auditorías, abastecimiento).
-     - `maintenance/`: Mantenimiento (Órdenes de servicio, repuestos, rastreo de llantas).
-     - `costs/`: Costos e Inteligencia (Cálculo de IUV, CKV, análisis mensual).
-   - `src/components/`: Para componentes 100% genéricos y reutilizables en cualquier módulo (ej. Sidebar, futuros Botones, Inputs).
+## 🏗️ Arquitectura (Feature-Driven)
 
-## Relación con la Base de Datos (Backend Context)
+El proyecto está estructurado utilizando el patrón **Feature-Driven Architecture** (Arquitectura orientada a funcionalidades). Esto asegura que el sistema sea altamente escalable y fácil de mantener cuando se integre con el futuro backend (Node.js + PostgreSQL).
 
-Aunque este es el frontend, toda la estructura de navegación y los *dashboards* están pensados para consumir la base de datos de PostgreSQL en 3NF:
-- Las pantallas del módulo **Core** alimentarán las tablas de catálogo (`marca_vehiculo`, `modelo_vehiculo`) y la tabla maestra pivote: `vehiculo`.
-- Las pantallas de **Movimiento** están preparadas para simular e insertar en `movimiento_diario` (MA 122 01 01) y `orden_abastecimiento` (MA 122 01 02).
-- Las pantallas de **Mantenimiento** se preparan para las relaciones complejas de 1:N entre `orden_servicio`, `tarjeta_mano_obra` y `orden_servicio_repuesto`.
-- El módulo de **Costos** presentará gráficas y datos tabulares extraídos directamente de `costos_operacionales_mensuales`.
+```text
+src/
+├── assets/           # Recursos estáticos (Imágenes, SVGs)
+├── components/       # Componentes reutilizables UI (Ej: Modal interactivo, Sidebar)
+├── features/         # Módulos principales del negocio
+│   ├── auth/         # Lógica de Login, Contexto de Autenticación y Rutas Protegidas
+│   ├── core/         # Catálogo de Vehículos (Maestros)
+│   ├── costs/        # Dashboard de Analítica e Inteligencia Financiera
+│   ├── maintenance/  # Tablero Kanban para Órdenes de Servicio
+│   └── movement/     # Despacho diario y Órdenes de Abastecimiento
+├── layouts/          # Estructuras de página (Ej: MainLayout con Menú Lateral)
+├── services/         # Servicios de datos (Actualmente aloja la simulación de DB - Mocks)
+└── main.tsx          # Punto de entrada de la aplicación
+```
 
-## Instalación y Ejecución
+## 🧩 Módulos Principales y Funcionalidad
 
-1. Clona o accede a la carpeta del proyecto.
-2. Instala las dependencias:
-   ```bash
-   npm install
-   ```
-3. Ejecuta el servidor de desarrollo:
-   ```bash
-   npm run dev
-   ```
+Actualmente, el sistema opera de manera **100% interactiva** utilizando memoria local (`React Context API`) para simular operaciones CRUD como si estuviera conectado a una base de datos real.
 
-El proyecto está configurado para mostrar de forma inmediata la barra lateral interactiva y el enrutamiento a los *placeholders* de los 4 módulos principales con su estética de modo oscuro habilitada.
+### 1. Control de Roles y Seguridad (`Auth`)
+*   Pantalla de autenticación rápida.
+*   **Rutas Protegidas:** Dependiendo del rol (`Administrador`, `Operador`, `Mecánico`), el sistema bloquea o permite el acceso a ciertos módulos.
+*   **Barra de Navegación Dinámica:** Oculta pestañas que no corresponden a la jurisdicción del usuario logueado.
+
+### 2. Core / Maestros (`Vehículos`)
+*   Catálogo general de la flota.
+*   **Buscador en tiempo real** por código patrimonial o placa.
+*   **Filtros Avanzados** mediante ventanas modales (Estado y Categoría).
+*   Formulario flotante para la creación y eliminación de vehículos en la tabla.
+
+### 3. Operación y Tráfico (`Movimiento`)
+*   Digitalización del formulario **MA 122 01 01** para Despachos Diarios.
+*   Registro interactivo de **Órdenes de Abastecimiento** de combustible (MA 122 01 02).
+*   Visualización del estado del vehículo (En Ruta, Retrasado, Completado).
+
+### 4. Gestión de Mantenimiento (`OS`)
+*   **Tablero Kanban Interactivo:** Las Órdenes de Servicio (OS) se organizan en columnas (Pendiente, En Proceso, Terminado).
+*   Posibilidad de crear nuevas OS preventivas o correctivas asignando mecánicos y costos.
+*   Transición fluida del estado de las tareas mediante botones de acción.
+
+### 5. Inteligencia Analítica y Costos
+*   Dashboard financiero de alto nivel.
+*   Cálculo y visualización de indicadores críticos por vehículo:
+    *   **CKV:** Costo por Kilómetro (Con gráficos de alerta dinámicos).
+    *   **IUV:** Índice de Utilización.
+    *   **CPA:** Costo Promedio Anual.
+
+## ⚙️ Instrucciones de Instalación y Ejecución
+
+Para correr este proyecto en un entorno de desarrollo local, sigue estos pasos:
+
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone https://github.com/Killua92/Fronted_Sistema_EPS.git
+    cd Fronted_Sistema_EPS
+    ```
+
+2.  **Instalar las dependencias:**
+    ```bash
+    npm install
+    ```
+
+3.  **Iniciar el servidor de desarrollo:**
+    ```bash
+    npm run dev
+    ```
+
+4.  Abrir el navegador en `http://localhost:5173` (o el puerto indicado por la terminal).
+
+## 🔮 Siguientes Pasos (Roadmap)
+*   Reemplazar la capa de `services/mocks` por llamadas HTTP (Axios/Fetch).
+*   Conectar la aplicación al entorno de Backend nativo en **Node.js y PostgreSQL**.
+*   Implementar autenticación robusta mediante tokens JWT.
